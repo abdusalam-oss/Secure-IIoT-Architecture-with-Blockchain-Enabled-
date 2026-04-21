@@ -1,0 +1,48 @@
+experiment:
+  name: cross_dataset_eval
+  output_root: artifacts/cross_dataset
+  seed: 42
+
+dataset:
+  root_dir: data/raw
+
+preprocessing:
+  normalize: zscore
+  window_size: 30
+  stride: 1
+  window_label_strategy: any_anomaly
+
+model:
+  name: hybrid_lstm_autoencoder
+  hidden_size: 64
+  latent_size: 32
+  num_layers: 2
+  dropout: 0.2
+  fusion_weight: 0.7
+
+training:
+  device: cpu
+  epochs: 15
+  batch_size: 64
+  learning_rate: 0.001
+  weight_decay: 0.00001
+  grad_clip_norm: 1.0
+  num_workers: 0
+  early_stopping_patience: 5
+  min_delta: 0.0001
+
+evaluation:
+  threshold_quantile: 0.99
+  plot_curves: false
+  save_predictions: true
+
+blockchain:
+  enabled: true
+  block_size: 32
+  validator_counts: [4, 7, 10]
+  benchmark_transactions_per_second: [25, 50, 100]
+  benchmark_duration_seconds: 8
+
+cross_dataset:
+  train_datasets: ["batadal", "wadi", "swat"]
+  test_datasets: ["batadal", "wadi", "swat"]

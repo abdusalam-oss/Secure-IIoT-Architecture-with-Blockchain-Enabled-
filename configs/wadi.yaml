@@ -1,0 +1,19 @@
+experiment:
+  name: wadi_hybrid
+
+dataset:
+  name: wadi
+  root_dir: data/raw/wadi
+  train_path: data/raw/wadi/WADI_14days_new.csv
+  test_path: data/raw/wadi/WADI_attackdataLABLE.csv
+  validation_fraction: 0.15
+  test_fraction: 0.0
+  label_column: "Attack LABLE (1:No Attack, -1:Attack)"
+  timestamp_column: Row
+
+preprocessing:
+  window_size: 30
+  stride: 1
+
+model:
+  fusion_weight: 0.75

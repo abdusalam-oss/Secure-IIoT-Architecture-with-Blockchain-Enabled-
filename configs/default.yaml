@@ -1,0 +1,79 @@
+experiment:
+  name: default_experiment
+  output_root: artifacts/runs
+  seed: 42
+
+dataset:
+  name: batadal
+  root_dir: data/raw
+  train_path: null
+  val_path: null
+  test_path: null
+  label_column: null
+  timestamp_column: null
+  actuator_prefixes: ["P", "MV", "UV", "V", "PUMP", "VALVE"]
+  cyber_feature_window: 30
+  validation_fraction: 0.15
+  test_fraction: 0.2
+  drop_constant_columns: true
+  max_missing_fraction: 0.2
+  fillna_method: median
+  allow_manual_download: true
+
+preprocessing:
+  normalize: zscore
+  clip_quantiles: [0.001, 0.999]
+  window_size: 30
+  stride: 1
+  window_label_strategy: any_anomaly
+
+model:
+  name: hybrid_lstm_autoencoder
+  hidden_size: 64
+  latent_size: 32
+  num_layers: 2
+  dropout: 0.2
+  reconstruction_loss: mse
+  fusion_weight: 0.7
+  cyber_score_method: mahalanobis_diag
+
+training:
+  device: cpu
+  epochs: 25
+  batch_size: 64
+  learning_rate: 0.001
+  weight_decay: 0.00001
+  grad_clip_norm: 1.0
+  num_workers: 0
+  early_stopping_patience: 6
+  min_delta: 0.0001
+
+evaluation:
+  threshold_quantile: 0.99
+  plot_curves: true
+  save_predictions: true
+  bootstrap_runs: 1
+
+blockchain:
+  enabled: true
+  max_clock_skew_seconds: 300
+  block_size: 32
+  validator_counts: [4, 7, 10]
+  benchmark_transactions_per_second: [25, 50, 100]
+  benchmark_duration_seconds: 8
+  smart_contract:
+    max_value_zscore: 8.0
+    min_reporting_interval_seconds: 0
+    max_reporting_interval_seconds: 600
+
+ablation:
+  modes:
+    - physical_only
+    - cyber_only
+    - fusion_without_blockchain
+    - blockchain_logging_without_fusion
+    - full_model
+
+cross_dataset:
+  train_datasets: ["batadal", "wadi", "swat"]
+  test_datasets: ["batadal", "wadi", "swat"]

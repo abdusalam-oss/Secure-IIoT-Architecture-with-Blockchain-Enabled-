@@ -1,0 +1,22 @@
+experiment:
+  name: batadal_hybrid
+
+dataset:
+  name: batadal
+  root_dir: data/raw/batadal
+  train_path: data/raw/batadal/BATADAL_dataset03.csv
+  test_path: data/raw/batadal/BATADAL_dataset04_manualflags.csv
+  validation_fraction: 0.15
+  test_fraction: 0.0
+  label_column: ATT_FLAG
+  timestamp_column: DATETIME
+
+preprocessing:
+  window_size: 24
+  stride: 1
+
+model:
+  fusion_weight: 0.7
+
+training:
+  epochs: 20
